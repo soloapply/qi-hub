@@ -4,25 +4,28 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--n:#0B1F4B;--b:#1E5BFF;--g:#00D26A;--y:#FFC800;--l:#E8EEFC}
-body{font:15px/1.6 "Segoe UI",system-ui,Arial,sans-serif;background:#fff;color:var(--n)}
+body{font:15px/1.6 "Segoe UI",system-ui,Arial,sans-serif;background:linear-gradient(180deg,#DDF0FF 0,#E9FAF0 55%,#FFF6D6 100%) fixed;color:var(--n)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 10% 20%,#00d26a26 0,transparent 30%),radial-gradient(circle at 90% 10%,#1e5bff26 0,transparent 35%),radial-gradient(circle at 80% 90%,#ffc80040 0,transparent 30%)}
+a{color:var(--y)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
-#lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#fff 55%,var(--l))}
+#lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#DDF0FF,#E9FAF0 60%,#FFF3C4)}
+.lb{background:#fff}.lav{display:flex;margin-bottom:14px}.lav svg{width:64px;height:64px;margin-right:-12px;border:3px solid #fff;border-radius:50%}
 .lb{width:100%;max-width:380px;border:2px solid var(--n);border-radius:20px;padding:30px;box-shadow:8px 8px 0 var(--y);animation:in .6s}
 .lb h1{font-size:34px}.lb h1 b,.logo b{color:var(--g)}
 .lb p{margin:6px 0 18px;color:#4a5a80}
-input,select,textarea{width:100%;padding:10px 12px;border:2px solid #cfd9f3;border-radius:10px;margin-bottom:12px;background:#fff}
+input,select,textarea{width:100%;padding:10px 12px;border:2px solid #cfd9f3;border-radius:10px;margin-bottom:12px;background:#fff;color:var(--n)}
 input:focus,textarea:focus,select:focus{border-color:var(--b);outline:0}
 .bt{background:var(--b);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:700;transition:.2s}
 .bt:hover{background:var(--n)}.bt.g{background:var(--g);color:var(--n)}.bt.y{background:var(--y);color:var(--n)}
 #er{display:none;color:#d12;margin-bottom:10px;font-weight:600}
 #app{display:none}
-.hd{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--y);display:flex;align-items:center;gap:14px;padding:10px 18px}
-.logo{font-weight:800;font-size:24px;white-space:nowrap}
+.hd{position:sticky;top:0;z-index:5;background:var(--n);border-bottom:4px solid var(--y);display:flex;align-items:center;gap:14px;padding:10px 18px}
+.logo{color:#fff;font-weight:800;font-size:24px;white-space:nowrap}
 nav{display:flex;gap:4px;overflow-x:auto;flex:1}
-nav button{border:0;background:none;padding:8px 12px;border-radius:10px;font-weight:600;white-space:nowrap}
-nav button:hover{background:var(--l)}nav button.on{background:var(--n);color:#fff}
+nav button{color:#fff;border:0;background:none;padding:8px 12px;border-radius:10px;font-weight:600;white-space:nowrap}
+nav button:hover{background:#ffffff26}nav button.on{background:var(--g);color:var(--n)}
 main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
 .v{display:none}.v.on{display:block;animation:in .45s}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
@@ -36,41 +39,47 @@ h2{font-size:28px;margin-bottom:6px}h3{font-size:19px;margin:18px 0 8px}
 .hero:before{content:"";position:absolute;right:120px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:var(--g);opacity:.9}
 .hero>*{position:relative;z-index:1}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.cd{border:2px solid #dfe6f5;border-radius:16px;padding:16px;background:#fff;transition:.25s;text-align:left;animation:in .5s backwards}
-button.cd:hover{transform:translateY(-6px);border-color:var(--b);box-shadow:0 12px 26px #1e5bff30}
+.cd{border:2px solid var(--n);border-radius:16px;padding:16px;background:var(--n);color:#fff;transition:.25s;text-align:left;animation:in .5s backwards}
+button.cd:hover{transform:translateY(-6px);border-color:var(--g);box-shadow:0 12px 26px #1e5bff30}
+.cd p{color:#c9d6f5}.grid .cd:nth-child(4n+1){border-top:6px solid var(--g)}.grid .cd:nth-child(4n+2){border-top:6px solid var(--y)}.grid .cd:nth-child(4n+3){border-top:6px solid var(--b)}.grid .cd:nth-child(4n){border-top:6px solid #fff}
 .cc{padding:0;overflow:hidden}.cc .tp{background:linear-gradient(135deg,var(--n),var(--b));color:#fff;padding:16px;font-size:34px}
 .cc .tp small{display:block;font-size:14px;color:#cfe0ff}.cc .bd{padding:12px 16px 16px}
-.pb{height:16px;background:var(--l);border-radius:9px;overflow:hidden}
+.cc:nth-child(4n+2) .tp{background:linear-gradient(135deg,var(--g),#0aa456)}.cc:nth-child(4n+3) .tp{background:linear-gradient(135deg,var(--y),#ff9f1c)}.cc:nth-child(4n) .tp{background:linear-gradient(135deg,var(--b),var(--g))}
+.cc:nth-child(n+2) .tp,.cc:nth-child(n+2) .tp small{color:var(--n)}
+.pb{height:16px;background:#2a4a9e;border-radius:9px;overflow:hidden}
 .pb i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--y));transition:width .7s}
-.big{font-size:54px;font-weight:800;color:var(--b)}
+.big{font-size:54px;font-weight:800;color:var(--y)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .chip{border:2px solid #cfd9f3;background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;transition:.2s}
 .chip.on{background:var(--g);border-color:var(--g)}
 .ck{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
 .ck input{width:20px;height:20px;margin:0;accent-color:var(--g)}
 .tag{display:inline-block;background:var(--y);color:var(--n);border-radius:6px;padding:1px 8px;font-weight:700;font-size:13px}
-details{border:2px solid #dfe6f5;border-radius:12px;padding:10px 14px;margin-bottom:8px}
-details[open]{border-color:var(--b)}summary{cursor:pointer;font-weight:700}
+details{background:#17358a;border:2px solid #2a4a9e;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+details[open]{border-color:var(--g)}summary{cursor:pointer;font-weight:700}
 details ul,.bx ul{margin:8px 0 2px 20px}
 .tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}
 th,td{padding:9px 10px;border-bottom:1px solid #dfe6f5;text-align:left;vertical-align:top}
-th{background:var(--n);color:#fff}tr:hover td{background:#f5f8ff}
+th{background:var(--b);color:#fff}td{background:#fff}tr:hover td{background:#fff6d6}table{border-radius:12px;overflow:hidden}
 .dt{animation:sl .45s}
 .sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.bx{border-left:6px solid var(--b);background:#f7f9ff;border-radius:12px;padding:12px 16px}
+.bx{border-left:6px solid var(--b);background:var(--n);color:#fff;border-radius:12px;padding:12px 16px}
 .bx:nth-child(3n+2){border-color:var(--g)}.bx:nth-child(3n){border-color:var(--y)}
-.bx h4{margin-bottom:4px}
+.bx h4{margin-bottom:4px;color:var(--y)}
 .q{margin-bottom:14px}.q p{font-weight:700;margin-bottom:4px}
 .q label{display:block;padding:3px 0;cursor:pointer}.q input{width:auto;margin:0 8px 0 0}
-.res{background:var(--n);color:#fff;border-radius:16px;padding:20px;margin-top:14px;animation:in .5s}
+.res{background:var(--b);color:#fff;border-radius:16px;padding:20px;margin-top:14px;animation:in .5s}
 .res b{color:var(--y);font-size:26px}
-pre{white-space:pre-wrap;background:#f7f9ff;border:2px dashed var(--b);border-radius:12px;padding:14px;font:14px/1.6 inherit}
+pre{white-space:pre-wrap;background:var(--n);color:#fff;border:2px dashed var(--g);border-radius:12px;padding:14px;font:14px/1.6 inherit}
 .note{font-size:13px;color:#5b6b92;margin-top:14px}
+.hs{position:absolute;right:26px;bottom:18px;display:flex;z-index:2}.hs svg,.hs img{width:112px;height:112px;margin-left:-20px;border:4px solid #fff;border-radius:50%;background:#fff}
+.v{position:relative}.v>.av{position:absolute;right:0;top:0;width:84px;height:84px}.av svg,.av img{width:100%;height:100%;display:block;border-radius:50%;border:3px solid var(--y)}.v>h2,.v>.sub{padding-right:100px}
+@media(max-width:760px){.hs,.v>.av{display:none}.v>h2,.v>.sub{padding-right:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <div id="lg"><form class="lb" onsubmit="return login(event)">
-<h1>QI<b>.</b>Hub</h1><p>Платформа студента: подготовка, страны, документы в одном месте.</p>
+<div class="lav" id="lav"></div><h1>QI<b>.</b>Hub</h1><p>Платформа студента: подготовка, страны, документы в одном месте.</p>
 <input id="u" placeholder="Логин" autocomplete="username"><input id="p" type="password" placeholder="Пароль" autocomplete="current-password">
 <div id="er">Неверный логин или пароль</div><button class="bt g" style="width:100%">Войти</button></form></div>
 
@@ -217,11 +226,16 @@ r:['Школьник','Студент 1 курса','IT','Бизнес','Мед�
 s:[['1. Тема','Выберите узкую тему и вопрос, который можно проверить. Лучше «влияние X на Y в Казахстане», чем «проблемы экологии».'],['2. Обзор литературы','Найдите 15–25 источников в Google Scholar и Scopus; ведите таблицу: автор, год, метод, вывод.'],['3. Вопрос и гипотеза','Сформулируйте один вопрос и 1–2 проверяемые гипотезы.'],['4. Методы','Опишите данные, выборку, инструменты так, чтобы другой человек повторил исследование.'],['5. Результаты','Таблицы и графики с подписями; только факты, без интерпретаций.'],['6. Обсуждение','Сравните с обзором, объясните, ограничения, следующие шаги.'],['7. Аннотация','150–250 слов: цель, метод, главный результат, вывод.'],['8. Оформление','Структура IMRaD; ссылки в APA или IEEE; антиплагиат до 85–90% уникальности.'],['9. Журнал','Выберите журнал по теме и квартилю; изучите требования автора.'],['10. Рецензии','Отвечайте по пунктам, вежливо; правки выделяйте цветом.']]
 };
 
-function view(id,h){return '<section class="v" id="v-'+id+'">'+h+'</section>'}
+const PH=[];/* свои картинки: PH=['img/s1.jpg','img/s2.jpg',...] */
+const AV=[['#F2C6A0','#2b1b12','#1E5BFF','#CFE6FF','s'],['#8D5A3B','#111','#00D26A','#DFF8E8','l'],['#FFDFC4','#C8841A','#FFC800','#FFF3C4','l'],['#C68642','#1a1a1a','#0B1F4B','#E3E9FA','s'],['#F2C6A0','#5a2d12','#00D26A','#E0F7EA','l'],['#E0AC69','#111','#1E5BFF','#E0ECFF','s']];
+function av(i){const a=AV[i%AV.length];if(PH[i])return '<img src="'+PH[i]+'" alt="Студент">';
+return '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="'+a[3]+'"/>'+(a[4]==='l'?'<path d="M27 42c0-20 11-30 23-30s23 10 23 30v30H27z" fill="'+a[1]+'"/>':'')+'<path d="M14 100c0-20 16-30 36-30s36 10 36 30z" fill="'+a[2]+'"/><rect x="44" y="58" width="12" height="14" fill="'+a[0]+'"/><circle cx="50" cy="44" r="19" fill="'+a[0]+'"/><path d="M31 42c0-14 8-21 19-21s19 7 19 21c-5-6-11-9-19-9s-14 3-19 9z" fill="'+a[1]+'"/><circle cx="43" cy="45" r="2" fill="#222"/><circle cx="57" cy="45" r="2" fill="#222"/><path d="M43 53q7 6 14 0" stroke="#222" stroke-width="2" fill="none" stroke-linecap="round"/>'+(i%3===0?'<path d="M26 26l24-10 24 10-24 10z" fill="#0B1F4B"/><path d="M38 31v8q12 6 24 0v-8" fill="#13307a"/>':'')+'</svg>'}
+const VI={cab:1,test:2,course:3,act:4,tpl:5,cost:0};
+function view(id,h){return '<section class="v" id="v-'+id+'">'+(VI[id]!==undefined?'<div class="av">'+av(VI[id])+'</div>':'')+h+'</section>'}
 function card(t,d,i){return '<div class="cd" style="animation-delay:'+i*70+'ms"><b>'+t+'</b><p>'+d+'</p></div>'}
 
 function home(){
-return view('home','<div class="hero"><h1>Ваш год подготовки в одном месте</h1><p>Пока команда готовит ваши документы, вы подтягиваете английский и китайский, готовитесь к IELTS, SAT, CSCA и собираете портфолио.</p><div class="row"><button class="bt g" onclick="go(\'cab\')">Открыть кабинет</button><button class="bt y" onclick="go(\'test\')">Пройти тест уровня</button></div></div>'
+return view('home','<div class="hero"><div class="hs">'+[0,1,2].map(i=>av(i)).join('')+'</div><h1>Ваш год подготовки в одном месте</h1><p>Пока команда готовит ваши документы, вы подтягиваете английский и китайский, готовитесь к IELTS, SAT, CSCA и собираете портфолио.</p><div class="row"><button class="bt g" onclick="go(\'cab\')">Открыть кабинет</button><button class="bt y" onclick="go(\'test\')">Пройти тест уровня</button></div></div>'
 +'<h2>Что внутри</h2><div class="grid" style="margin-top:12px">'
 +[['Мой кабинет','Трекер заявок, готовность в процентах, документы и экзамены','cab'],['Тесты','Уровень английского и китайского за 5 минут','test'],['Курсы','IELTS, SAT и CSCA с планом по неделям','course'],['Мои активности','Волонтёрство, олимпиады, конференции','act'],['Шаблоны','Письма, резюме и конструктор','tpl'],['10 стран','Гранты, вузы, цены и пороги баллов','ctry'],['Расходы','Виза, документы, перелёт и опекун','cost']].map((x,i)=>'<button class="cd" style="animation-delay:'+i*70+'ms" onclick="go(\''+x[2]+'\')"><b>'+x[0]+'</b><p>'+x[1]+'</p></button>').join('')+'</div>')}
 
@@ -275,5 +289,6 @@ function go(id){document.querySelectorAll('.v').forEach(e=>e.classList.toggle('o
 function start(){$('#lg').style.display='none';$('#app').style.display='block';
 $('#nv').innerHTML=V.map(v=>'<button data-i="'+v[0]+'" onclick="go(\''+v[0]+'\')">'+v[1]+'</button>').join('');
 $('#mn').innerHTML=V.map(v=>v[2]()).join('');drawT();go('home')}
+$('#lav').innerHTML=[0,1,2].map(i=>av(i)).join('');
 try{if(sessionStorage.getItem('qiok')==='1')start()}catch(e){}
 </script></body></html>
