@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QI.Hub — платформа студента</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--n:#0B1F4B;--b:#1E5BFF;--g:#00D26A;--y:#FFC800;--l:#E8EEFC}
+body{font:15px/1.6 "Segoe UI",system-ui,Arial,sans-serif;background:#fff;color:var(--n)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+#lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#fff 55%,var(--l))}
+.lb{width:100%;max-width:380px;border:2px solid var(--n);border-radius:20px;padding:30px;box-shadow:8px 8px 0 var(--y);animation:in .6s}
+.lb h1{font-size:34px}.lb h1 b,.logo b{color:var(--g)}
+.lb p{margin:6px 0 18px;color:#4a5a80}
+input,select,textarea{width:100%;padding:10px 12px;border:2px solid #cfd9f3;border-radius:10px;margin-bottom:12px;background:#fff}
+input:focus,textarea:focus,select:focus{border-color:var(--b);outline:0}
+.bt{background:var(--b);color:#fff;border:0;border-radius:10px;padding:10px 20px;font-weight:700;transition:.2s}
+.bt:hover{background:var(--n)}.bt.g{background:var(--g);color:var(--n)}.bt.y{background:var(--y);color:var(--n)}
+#er{display:none;color:#d12;margin-bottom:10px;font-weight:600}
+#app{display:none}
+.hd{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--y);display:flex;align-items:center;gap:14px;padding:10px 18px}
+.logo{font-weight:800;font-size:24px;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav button{border:0;background:none;padding:8px 12px;border-radius:10px;font-weight:600;white-space:nowrap}
+nav button:hover{background:var(--l)}nav button.on{background:var(--n);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+.v{display:none}.v.on{display:block;animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@keyframes sl{from{opacity:0;transform:translateX(40px)}}
+h2{font-size:28px;margin-bottom:6px}h3{font-size:19px;margin:18px 0 8px}
+.sub{color:#4a5a80;margin-bottom:18px;max-width:70ch}
+.hero{background:var(--n);color:#fff;border-radius:24px;padding:36px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;max-width:16ch}
+.hero p{max-width:52ch;margin:14px 0 20px;color:#cfdaf7}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--b);opacity:.6}
+.hero:before{content:"";position:absolute;right:120px;bottom:-70px;width:150px;height:150px;border-radius:50%;background:var(--g);opacity:.9}
+.hero>*{position:relative;z-index:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.cd{border:2px solid #dfe6f5;border-radius:16px;padding:16px;background:#fff;transition:.25s;text-align:left;animation:in .5s backwards}
+button.cd:hover{transform:translateY(-6px);border-color:var(--b);box-shadow:0 12px 26px #1e5bff30}
+.cc{padding:0;overflow:hidden}.cc .tp{background:linear-gradient(135deg,var(--n),var(--b));color:#fff;padding:16px;font-size:34px}
+.cc .tp small{display:block;font-size:14px;color:#cfe0ff}.cc .bd{padding:12px 16px 16px}
+.pb{height:16px;background:var(--l);border-radius:9px;overflow:hidden}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--y));transition:width .7s}
+.big{font-size:54px;font-weight:800;color:var(--b)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:2px solid #cfd9f3;background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;transition:.2s}
+.chip.on{background:var(--g);border-color:var(--g)}
+.ck{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
+.ck input{width:20px;height:20px;margin:0;accent-color:var(--g)}
+.tag{display:inline-block;background:var(--y);color:var(--n);border-radius:6px;padding:1px 8px;font-weight:700;font-size:13px}
+details{border:2px solid #dfe6f5;border-radius:12px;padding:10px 14px;margin-bottom:8px}
+details[open]{border-color:var(--b)}summary{cursor:pointer;font-weight:700}
+details ul,.bx ul{margin:8px 0 2px 20px}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:9px 10px;border-bottom:1px solid #dfe6f5;text-align:left;vertical-align:top}
+th{background:var(--n);color:#fff}tr:hover td{background:#f5f8ff}
+.dt{animation:sl .45s}
+.sec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.bx{border-left:6px solid var(--b);background:#f7f9ff;border-radius:12px;padding:12px 16px}
+.bx:nth-child(3n+2){border-color:var(--g)}.bx:nth-child(3n){border-color:var(--y)}
+.bx h4{margin-bottom:4px}
+.q{margin-bottom:14px}.q p{font-weight:700;margin-bottom:4px}
+.q label{display:block;padding:3px 0;cursor:pointer}.q input{width:auto;margin:0 8px 0 0}
+.res{background:var(--n);color:#fff;border-radius:16px;padding:20px;margin-top:14px;animation:in .5s}
+.res b{color:var(--y);font-size:26px}
+pre{white-space:pre-wrap;background:#f7f9ff;border:2px dashed var(--b);border-radius:12px;padding:14px;font:14px/1.6 inherit}
+.note{font-size:13px;color:#5b6b92;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="lg"><form class="lb" onsubmit="return login(event)">
+<h1>QI<b>.</b>Hub</h1><p>Платформа студента: подготовка, страны, документы в одном месте.</p>
+<input id="u" placeholder="Логин" autocomplete="username"><input id="p" type="password" placeholder="Пароль" autocomplete="current-password">
+<div id="er">Неверный логин или пароль</div><button class="bt g" style="width:100%">Войти</button></form></div>
+
+<div id="app"><div class="hd"><div class="logo">QI<b>.</b>Hub</div><nav id="nv"></nav><button class="bt y" onclick="out()">Выйти</button></div>
+<main id="mn"></main></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let S={d:{},e:{},c:{},a:{},p:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('qihub')))}catch(e){}
+const save=()=>{try{localStorage.setItem('qihub',JSON.stringify(S))}catch(e){}};
+function login(ev){ev.preventDefault();if($('#u').value==='student678'&&$('#p').value==='Student678'){try{sessionStorage.setItem('qiok','1')}catch(e){}start()}else $('#er').style.display='block';return false}
+function out(){try{sessionStorage.removeItem('qiok')}catch(e){}location.reload()}
+
+const DOCS=['Паспорт','Аттестат / диплом','Транскрипт','Справка о языке','Мотивационное письмо','Рекомендации','Резюме','Фото по требованиям','Медсправка','Выписка со счёта'];
+const EXAMS=['IELTS','SAT','CSCA','HSK','TOEFL / Duolingo'];
+const ST=['Не начато','Документы','Подано','Есть решение'];
+
+const C=[
+{n:'США',f:'🇺🇸',t:'Самый широкий выбор и гибкие программы',
+g:'Университетские гранты за достижения и по нужде (у вузов с need-blind для иностранцев — Harvard, MIT, Yale, Princeton, Amherst — помощь покрывает потребность семьи); Fulbright для магистратуры; спортивные стипендии.',
+pu:'UC Berkeley, UCLA, Michigan, UT Austin, Virginia, Purdue',pr:'MIT, Stanford, Harvard, Yale, NYU, Northeastern',
+tu:'Гос.: $28–45 тыс./год для иностранцев. Частные: $55–68 тыс./год.',do:'$8–15 тыс./год',li:'Питание $3–6 тыс./год, транспорт $0,5–1,5 тыс./год, страховка $1,5–3 тыс.',
+rq:'Common App, школьный GPA, эссе, 2–3 рекомендации, внеучебные достижения, интервью (у части вузов).',
+ex:'SAT или ACT (часть вузов test-optional, топ-вузы вернули обязательность), IELTS 6.5–7.5 / TOEFL 90–105 / Duolingo 120+.',
+th:'Топ-30 вузов: SAT 1450–1560, IELTS 7.0+. Гос. вузы: SAT 1200–1400, IELTS 6.5. Для IT/инженерии важна математика: Math 750+.',
+ba:'4 года; можно менять специальность на 1–2 курсе.',ma:'1–2 года, часто GRE/GMAT, $25–60 тыс./год, возможны ассистентские позиции с оплатой.',fd:'Pathway/foundation: $20–30 тыс./год, доступ в вуз при проходных баллах.',
+v:'Виза F-1: $185 + сбор SEVIS $350',dc:'$200–500 (перевод, апостиль, оценка)',fl:'$900–1 500',gd:'Для студентов до 18 лет — требования вуза/школы; страховка обязательна ($1,5–3 тыс.)'},
+{n:'Китай',f:'🇨🇳',t:'Сильные STEM и полное финансирование',
+g:'CSC (Chinese Government Scholarship): обучение, общежитие, ежемесячная стипендия; провинциальные и вузовские гранты (Beijing, Shanghai, Zhejiang); Confucius Institute Scholarship для китайского.',
+pu:'Tsinghua, Peking, Fudan, Zhejiang, Shanghai Jiao Tong, USTC',pr:'Xi’an Jiaotong-Liverpool, NYU Shanghai, Duke Kunshan (совместные), Shenzhen Univ. of Technology',
+tu:'15–40 тыс. CNY/год (гуманитарные и инженерные), медицина 40–70 тыс. CNY.',do:'3–12 тыс. CNY/год',li:'Питание 1–2 тыс. CNY/мес., транспорт 100–300 CNY/мес.',
+rq:'Аттестат, мотивационное письмо, 2 рекомендации, медсправка, справка о несудимости, интервью.',
+ex:'HSK 4–5 для программ на китайском; IELTS 6.0 / TOEFL 80 для английских. Для иностранцев вводится экзамен CSCA (математика, физика, химия, спец. китайский) — проверяйте требования вуза.',
+th:'Топ-вузы: CSCA Math 80+, Physics/Chemistry 70+ (ориентир), HSK 5 от 180; региональные вузы мягче.',
+ba:'4 года (медицина 5–6); на китайском или английском.',ma:'2–3 года, CSC покрывает полностью; нужны рекомендации и план исследования.',fd:'Год языковой подготовки (китайский): 14–25 тыс. CNY.',
+v:'Виза X1: $30–60',dc:'$100–300 + медосмотр $60–100',fl:'$400–800',gd:'До 18 лет — нотариальное согласие родителей и местный опекун; вид на жительство ~400 CNY'},
+{n:'Англия',f:'🇬🇧',t:'Короткие сроки: 3 года бакалавриата, 1 год магистратуры',
+g:'Chevening и Commonwealth (магистратура), GREAT Scholarships, гранты вузов (Warwick, Manchester, UCL), Rotary.',
+pu:'Oxford, Cambridge, Imperial, UCL, Manchester, Edinburgh (почти все вузы публичные)',pr:'University of Buckingham, Regent’s University London',
+tu:'£15–40 тыс./год (медицина £35–60 тыс.).',do:'£5–10 тыс./год',li:'Питание £2,5–4 тыс./год, транспорт £0,5–1,5 тыс.; Лондон дороже',
+rq:'UCAS, personal statement (4000 знаков), референс, аттестат + A-level/IB/foundation.',
+ex:'IELTS 6.0–7.5 (UKVI), для Oxford/Cambridge — тесты по специальности (TSA, MAT, UCAT для медицины).',
+th:'Russell Group: IELTS 6.5–7.0 (не ниже 6.0 в разделе), Oxbridge 7.0–7.5. Foundation: IELTS 5.5–6.0.',
+ba:'3 года (Шотландия 4); для казахстанского аттестата обычно нужен foundation.',ma:'1 год, £16–40 тыс.; нужен диплом бакалавра, часто 3.0+ GPA.',fd:'International Foundation £14–20 тыс./год, гарантированный переход в вуз-партнёр.',
+v:'Student visa £524 (проверяйте актуальное)',dc:'£100–400 (перевод, апостиль)',fl:'$700–1 000',gd:'Health surcharge £776/год; для младше 18 лет — Child Student и опекун'},
+{n:'Италия',f:'🇮🇹',t:'Доступное образование и дизайн, архитектура, медицина',
+g:'DSU (региональные стипендии, зависят от дохода), MAECI «Invest Your Talent», гранты вузов (Bologna, Politecnico, Bocconi).',
+pu:'Bologna, Sapienza, Politecnico di Milano, Padova, Pisa, Turin',pr:'Bocconi, Cattolica, LUISS, Humanitas',
+tu:'Гос.: €1–4 тыс./год (по ISEE и стране). Частные: €8–15 тыс.',do:'€300–600/мес.',li:'Питание €200–300/мес., транспорт €30–35/мес. (студенческий проездной)',
+rq:'12 лет школы: для казахстанского аттестата — foundation или 1 курс вуза. Pre-enrollment на Universitaly, Dichiarazione di Valore/CIMEA.',
+ex:'IMAT (медицина), TOLC (инженерия/экономика), SAT у части вузов; IELTS 5.5–6.5, для итальянских программ B2 CILS/CELI.',
+th:'Politecnico: TOL-I 70%+ / SAT; Bocconi: SAT 1300+ или собственный тест; медицина IMAT 60+ из 90.',
+ba:'3 года, на английском и итальянском.',ma:'2 года; для английских программ IELTS 6.0–6.5.',fd:'Foundation (Italy/UK-partner) €5–9 тыс./год.',
+v:'Национальная виза D: €50',dc:'€50–150 (CIMEA/Dichiarazione) + перевод €100–200',fl:'$500–900',gd:'Страховка €100–300/год; вид на жительство €100–150'},
+{n:'Венгрия',f:'🇭🇺',t:'Stipendium Hungaricum: полное покрытие для казахстанцев',
+g:'Stipendium Hungaricum (обучение, общежитие, ежемесячная выплата, страховка) — Казахстан в списке; гранты вузов и Hungarian-Central Asian programs.',
+pu:'Semmelweis, ELTE, Budapest Univ. of Technology (BME), Debrecen, Szeged, Pécs',pr:'Corvinus (фонд), Kodolányi, Budapest Metropolitan Univ.',
+tu:'€2–7 тыс./год; медицина €15–17 тыс./год.',do:'€100–250/мес.',li:'Питание €150–250/мес., транспорт €10–15/мес. (студенческий проездной)',
+rq:'Аттестат, мотивация, рекомендации, портфолио для творческих специальностей, вступительный экзамен/интервью.',
+ex:'Для медицины — биология и химия; IELTS 5.5–6.5 или внутренний тест вуза; SAT принимают отдельные вузы.',
+th:'Медицина: экзамен 60–70%+; инженерия/IT: IELTS 6.0, математика; SH требует среднего балла аттестата 4.0+ (ориентир).',
+ba:'3–4 года (медицина 6).',ma:'2 года; SH покрывает полностью.',fd:'Подготовительный год: €2–4 тыс.',
+v:'Виза D: €60',dc:'€100–250 (перевод, апостиль)',fl:'$300–600',gd:'До 18 лет — нотариальное согласие родителей; вид на жительство €50–100'},
+{n:'Корея',f:'🇰🇷',t:'Технологии, K-культура и сильные гранты',
+g:'GKS (KGSP): обучение, перелёт, стипендия ~₩900 тыс./мес.; гранты вузов (SNU, KAIST, Yonsei, Korea Univ.) 30–100%.',
+pu:'Seoul National (SNU), KAIST, POSTECH, Pusan National',pr:'Yonsei, Korea University, Sungkyunkwan, Hanyang',
+tu:'Гос.: $3–6 тыс./год. Частные: $6–12 тыс./год.',do:'$150–400/мес.',li:'Питание $250–400/мес., транспорт $50–80/мес.',
+rq:'Аттестат, мотивационное письмо, рекомендации, медсправка, банковская выписка (~$18 тыс.), иногда интервью.',
+ex:'TOPIK 3–4 для корейских программ; IELTS 5.5–6.5 / TOEFL 80+ для английских; SAT у части вузов (KAIST/POSTECH).',
+th:'SNU/KAIST: IELTS 6.5+, GPA 4.5/5; GKS: GPA 80%+, TOPIK/IELTS по требованию программы.',
+ba:'4 года; GKS: 1 год корейского + 4 года.',ma:'2 года; GKS-G полностью покрывает.',fd:'Корейский язык при вузе: $1,2–1,5 тыс. за семестр.',
+v:'D-2: $50',dc:'$100–250',fl:'$400–800',gd:'ARC ~$25, страховка $50–80/мес.; до 18 лет — согласие родителей'},
+{n:'Гонконг',f:'🇭🇰',t:'Английский язык и мост между Востоком и Западом',
+g:'HKSAR Government Scholarship; вузовские: HKU Entrance Scholarships, HKUST, CUHK, PolyU, CityU (до 100% для сильных абитуриентов).',
+pu:'HKU, CUHK, HKUST, PolyU, CityU, HKBU',pr:'Hong Kong Shue Yan, Chu Hai College, HKU SPACE',
+tu:'HK$ 160–190 тыс./год (≈ $21–24 тыс.).',do:'HK$ 15–40 тыс./год',li:'Питание HK$ 2–3,5 тыс./мес., транспорт HK$ 500–800/мес.',
+rq:'Аттестат, SAT/A-level/IB, мотивационное письмо, интервью; конкурс высокий.',
+ex:'IELTS 6.0–6.5 (HKU 6.0–6.5, HKUST 6.5), SAT 1350+ или IB 36+.',
+th:'HKU/HKUST: SAT 1450+, IELTS 6.5; PolyU/CityU: SAT 1300+, IELTS 6.0. Бизнес/IT — выше.',
+ba:'4 года (обновлённая система).',ma:'1–2 года, HK$ 150–250 тыс.; Taught postgraduate.',fd:'Нет массового foundation; можно Associate Degree/sub-degree.',
+v:'Student visa: HK$ 230 (проверяйте)',dc:'$100–300',fl:'$600–900',gd:'Страховка HK$ 3–6 тыс.; до 18 лет — согласие родителей'},
+{n:'Чехия',f:'🇨🇿',t:'Европейское образование по доступной цене',
+g:'Czech Government Scholarship (программа для развивающихся стран), гранты вузов, программы Visegrad Fund; бесплатно на чешском языке.',
+pu:'Charles University, Czech Technical University (CTU), Masaryk, Brno Univ. of Technology',pr:'Anglo-American Univ., Prague City University, Metropolitan Univ. Prague',
+tu:'На чешском бесплатно; на английском €3–14 тыс./год (медицина €10–13 тыс.).',do:'€100–250/мес.',li:'Питание €150–250/мес., транспорт студенту ~€15/мес.',
+rq:'Нострификация аттестата, вступительные экзамены, мотивационное письмо, медсправка, подтверждение финансов.',
+ex:'Математика/физика/химия/биология (по специальности), IELTS 5.5–6.5; SAT у частных.',
+th:'CTU: тест по математике 60%+; Charles Univ. (медицина): биология+химия 60–70%; IELTS 6.0 для английских программ.',
+ba:'3–4 года, на чешском бесплатно (нужен язык B2).',ma:'2 года; на английском €3–10 тыс./год.',fd:'Подготовительный год чешского языка и предметов: €3–7 тыс.',
+v:'Долгосрочная виза: CZK 2 500 (~€100)',dc:'€100–200 (нострификация CZK 3–4 тыс.)',fl:'$300–600',gd:'Страховка €200–400/год; до 18 лет — нотариальное согласие родителей'},
+{n:'Турция',f:'🇹🇷',t:'Ближе к дому: безвиз и сильная программа',
+g:'Türkiye Burslari (полное покрытие + стипендия + год турецкого); гранты вузов 25–100%.',
+pu:'METU, Istanbul Technical, Boğaziçi, Hacettepe, Ankara Univ.',pr:'Koç, Sabancı, Bilkent, Özyeğin',
+tu:'Гос.: $1–4 тыс./год. Частные: $6–20 тыс./год.',do:'$100–300/мес.',li:'Питание $150–300/мес., транспорт $20–40/мес.',
+rq:'Аттестат, SAT/YÖS, мотивационное письмо, паспорт, для Burslari — рекомендации и интервью.',
+ex:'YÖS или SAT/ACT; IELTS 6.0 / TOEFL 72 для английских; TÖMER для турецкого.',
+th:'Türkiye Burslari: средний балл 70%+, интервью; частные вузы: SAT 1100–1300 / YÖS 60+.',
+ba:'4 года (медицина 6); на турецком и английском.',ma:'2 года; Burslari покрывает полностью.',fd:'Год турецкого языка (TÖMER): $1–3 тыс.',
+v:'Безвиз для граждан РК; студ. ВНЖ $100–250',dc:'$100–250',fl:'$200–400',gd:'Страховка $100–300; до 18 лет — согласие родителей'},
+{n:'Малайзия',f:'🇲🇾',t:'Английский язык и филиалы мировых вузов',
+g:'MIS (Malaysia International Scholarship), гранты вузов (Sunway, Taylor’s, Monash, Nottingham), Dato’ Sri Cheong.',
+pu:'Universiti Malaya, UKM, UPM, USM, UTM',pr:'Taylor’s, Sunway, Monash Malaysia, Nottingham Malaysia, Heriot-Watt',
+tu:'Гос.: $3–8 тыс./год. Частные: $5–12 тыс./год; медицина $20–40 тыс.',do:'$50–200/мес.',li:'Питание $150–300/мес., транспорт $20–40/мес.',
+rq:'Аттестат, IELTS, мотивационное письмо, EMGS-одобрение студенческой визы, медсправка.',
+ex:'IELTS 5.5–6.5; для A-level/foundation — внутренний тест вуза.',
+th:'UM/USM: IELTS 6.0, GPA 3.0+; Monash/Nottingham: IELTS 6.5, foundation/A-level 3.0+.',
+ba:'3 года (4 — инженерия).',ma:'1–2 года; $4–10 тыс./год.',fd:'Foundation/Pre-U: $3–6 тыс./год.',
+v:'EMGS $200–400 (одобрение + виза)',dc:'$100–250',fl:'$400–700',gd:'Страховка $100–200; до 18 лет — согласие родителей'}
+];
+
+const EQ=[['She ___ to school every day.',['go','goes','going','gone'],1],['I ___ pizza yesterday.',['eat','eaten','ate','eating'],2],['If I ___ rich, I would travel.',['am','was','were','be'],2],['He has lived here ___ 2015.',['for','since','from','at'],1],['The report ___ by the team last week.',['completed','was completed','has completed','completes'],1],['I look forward to ___ you.',['see','seeing','meeting','meet'],2],['Hardly ___ arrived when it started to rain.',['she had','had she','she has','has she'],1],['She suggested ___ early.',['to leave','leaving','leave','left'],1],['___ the rain, we went out.',['Although','Despite','Because','However'],1],['Had I known, I ___ come.',['will','would have','would','had'],1]];
+const EL=[[0,'A1'],[3,'A2'],[5,'B1'],[7,'B2'],[9,'C1']];
+const ZQ=[['你好 означает:',['Привет','Спасибо','Пока','Извините'],0],['«谢谢» означает:',['Пожалуйста','Спасибо','Да','Нет'],1],['我___学生。',['是','有','在','去'],0],['Пиньинь для 水:',['shuǐ','shuō','sān','shí'],0],['她住___北京。',['是','在','有','的'],1],['三 = ',['2','3','4','5'],1],['我想___一杯咖啡。',['喝','看','写','做'],0],['你___什么名字？',['是','有','叫','去'],2],['虽然很累，他___去了。',['因为','还是','所以','但'],1],['请___门关上。',['被','把','给','对'],1]];
+const ZL=[[0,'до HSK 1'],[3,'HSK 1–2'],[5,'HSK 2–3'],[7,'HSK 3–4'],[9,'HSK 4+']];
+
+const CR=[
+{k:'IELTS',t:'IELTS Academic (Listening, Reading, Writing)',
+info:['Шкала: Band 0–9 по каждому разделу, итог — среднее с шагом 0,5.','Listening: 30 мин + 10 мин перенос, 40 вопросов, 4 части.','Reading: 60 мин, 40 вопросов, 3 текста.','Writing: 60 мин — Task 1 (150 слов, графики/диаграммы), Task 2 (250 слов, эссе).','Speaking: 11–14 мин интервью (в курс не входит, практикуйте с преподавателем).','Результат действует 2 года. Источник: ielts.org.'],
+mod:[['Listening',['Неделя 1: части 1–2, заполнение форм, карты','Неделя 2: части 3–4, лекции, multiple choice','Практика: дневной тайм-тест, разбор ошибок']],['Reading',['Неделя 3: True/False/Not Given, skimming','Неделя 4: Matching Headings, Summary Completion','Практика: 3 текста за 60 минут']],['Writing Task 1',['Неделя 5: линейный график, столбики, круговая диаграмма','Неделя 6: процессы и карты; лексика трендов','Практика: 2 ответа в неделю, самооценка по 4 критериям']],['Writing Task 2',['Неделя 7: структура эссе, тезис, абзацы','Неделя 8: opinion, discussion, problem–solution','Практика: эссе за 40 минут, разбор шаблонов']]],
+res:['https://ielts.org|Официальный сайт IELTS и примеры заданий']},
+{k:'SAT',t:'Digital SAT',
+info:['Формат: цифровой, приложение Bluebook, адаптивный (второй модуль зависит от первого).','Reading & Writing: 2 модуля по 32 мин, по 27 вопросов.','Math: 2 модуля по 35 мин, по 22 вопроса; калькулятор разрешён всегда.','Шкала: 400–1600 (каждый раздел 200–800); общее время ~2 ч 14 мин.','Домены Math: Algebra, Advanced Math, Problem-Solving & Data Analysis, Geometry & Trigonometry.','Домены R&W: Craft & Structure, Information & Ideas, Standard English Conventions, Expression of Ideas. Источник: collegeboard.org.'],
+mod:[['Reading & Writing',['Неделя 1: Words in Context, цель автора','Неделя 2: логика текста, выводы, данные из графиков','Неделя 3: грамматика: запятые, согласование, времена','Неделя 4: переходы, синтез идей']],['Math: Algebra',['Неделя 5: линейные уравнения и системы','Неделя 6: неравенства, функции, текстовые задачи']],['Math: Advanced + Data',['Неделя 7: квадратные, показательные, полиномы','Неделя 8: статистика, проценты, вероятность','Неделя 9: геометрия, тригонометрия, круг']],['Тесты',['Неделя 10–12: полные тесты в Bluebook, разбор ошибок']]],
+res:['https://satsuite.collegeboard.org|Официальный SAT и Bluebook','https://www.khanacademy.org/test-prep/sat|Бесплатная подготовка Khan Academy']},
+{k:'CSCA',t:'CSCA: математика, физика, химия',
+info:['CSCA (China Scholastic Competency Assessment) — единый экзамен для иностранных абитуриентов в вузы Китая.','Предметы: математика, физика, химия (для гуманитариев — специальный китайский и математика).','Формат: компьютерный; по каждому предмету отдельная оценка, ориентир — шкала 0–100.','Вузы сами определяют предметы и проходные баллы, смотрите требования выбранной программы.','Даты и регистрация — на сайтах вузов и официальных платформах для иностранных студентов.'],
+mod:[['Математика',['Неделя 1–2: функции, уравнения, неравенства','Неделя 3–4: тригонометрия, векторы, последовательности','Неделя 5–6: геометрия, производная, вероятность']],['Физика',['Неделя 1–2: кинематика и динамика','Неделя 3–4: законы сохранения, колебания','Неделя 5–6: электричество, магнетизм, оптика']],['Химия',['Неделя 1–2: строение вещества, периодический закон','Неделя 3–4: реакции, растворы, равновесие','Неделя 5–6: органика, расчётные задачи']]],
+res:['https://www.khanacademy.org/math|Khan Academy: математика','https://www.khanacademy.org/science|Khan Academy: физика и химия']}
+];
+
+const AC=[
+['Волонтёрство в Казахстане',[['Красный Полумесяц Казахстана','Социальные акции, помощь пожилым, обучение первой помощи'],['Экологические акции (Жасыл Ел и местные клубы)','Посадка деревьев, уборка, раздельный сбор'],['Городские и спортивные события','Волонтёры на форумах, марафонах, соревнованиях Астаны и Алматы'],['Приюты для животных','Регулярные смены, соцсети и фото-отчёты'],['Наставничество','Бесплатные занятия для младших школьников по математике и английскому']]],
+['Международное онлайн-волонтёрство',[['UN Online Volunteering','Перевод, дизайн, исследования для ООН — onlinevolunteering.org'],['Zooniverse','Научные проекты, где добровольцы размечают данные — zooniverse.org'],['Translators Without Borders','Перевод для гуманитарных организаций'],['Idealist','Каталог волонтёрских и стажировочных позиций — idealist.org']]],
+['Олимпиады и конкурсы',[['Международная олимпиада имени Жаутыкова','Математика, физика, информатика — казахстанская международная олимпиада'],['IMO / IPhO / IChO / IOI','Международные олимпиады, отбор через республиканские этапы'],['AMC 10/12','Американские математические соревнования для школьников'],['Kangaroo, Intermediate Maths Challenge','Массовые конкурсы по математике']]],
+['Наука и конференции',[['Regeneron ISEF','Международная научная ярмарка школьников'],['Республиканский конкурс научных проектов','Отбор по регионам; даёт сильную строку в портфолио'],['Конференции вузов для школьников','НУ, КБТУ, КазНУ — открытые секции для школьников'],['Публикация в студенческих журналах','Journal of Emerging Investigators, Young Scientists Journal']]],
+['Как усилить портфолио',[['Правило 3 направлений','Одна тема (например, IT) + одна социальная + одна исследовательская активность'],['Измеримый результат','«Организовал акцию на 40 человек», а не «участвовал»'],['Документы','Сертификаты, ссылки, фото, письма-подтверждения в одной папке'],['Рекомендатели','За 2–3 месяца до подачи предупредите учителей и руководителей активностей']]]
+];
+
+const TP={
+m:['Мотивационное письмо: бакалавриат IT','Бизнес и экономика','Медицина','Инженерия','Гуманитарные науки','Магистратура: исследовательская','Магистратура: профессиональная','Для стипендии (GKS, CSC, SH)','Смена специальности','Без опыта работы'],
+c:['Стажировка','Волонтёрская программа','Исследовательская лаборатория','Летняя школа','Part-time работа','Письмо научному руководителю','Запрос в приёмную комиссию','Просьба о рекомендации','Грантовая заявка','Отправка резюме в компанию'],
+r:['Школьник','Студент 1 курса','IT','Бизнес','Медицина','Инженер','Академическое CV','Europass','Волонтёрское','Одностраничное'],
+s:[['1. Тема','Выберите узкую тему и вопрос, который можно проверить. Лучше «влияние X на Y в Казахстане», чем «проблемы экологии».'],['2. Обзор литературы','Найдите 15–25 источников в Google Scholar и Scopus; ведите таблицу: автор, год, метод, вывод.'],['3. Вопрос и гипотеза','Сформулируйте один вопрос и 1–2 проверяемые гипотезы.'],['4. Методы','Опишите данные, выборку, инструменты так, чтобы другой человек повторил исследование.'],['5. Результаты','Таблицы и графики с подписями; только факты, без интерпретаций.'],['6. Обсуждение','Сравните с обзором, объясните, ограничения, следующие шаги.'],['7. Аннотация','150–250 слов: цель, метод, главный результат, вывод.'],['8. Оформление','Структура IMRaD; ссылки в APA или IEEE; антиплагиат до 85–90% уникальности.'],['9. Журнал','Выберите журнал по теме и квартилю; изучите требования автора.'],['10. Рецензии','Отвечайте по пунктам, вежливо; правки выделяйте цветом.']]
+};
+
+function view(id,h){return '<section class="v" id="v-'+id+'">'+h+'</section>'}
+function card(t,d,i){return '<div class="cd" style="animation-delay:'+i*70+'ms"><b>'+t+'</b><p>'+d+'</p></div>'}
+
+function home(){
+return view('home','<div class="hero"><h1>Ваш год подготовки в одном месте</h1><p>Пока команда готовит ваши документы, вы подтягиваете английский и китайский, готовитесь к IELTS, SAT, CSCA и собираете портфолио.</p><div class="row"><button class="bt g" onclick="go(\'cab\')">Открыть кабинет</button><button class="bt y" onclick="go(\'test\')">Пройти тест уровня</button></div></div>'
++'<h2>Что внутри</h2><div class="grid" style="margin-top:12px">'
++[['Мой кабинет','Трекер заявок, готовность в процентах, документы и экзамены','cab'],['Тесты','Уровень английского и китайского за 5 минут','test'],['Курсы','IELTS, SAT и CSCA с планом по неделям','course'],['Мои активности','Волонтёрство, олимпиады, конференции','act'],['Шаблоны','Письма, резюме и конструктор','tpl'],['10 стран','Гранты, вузы, цены и пороги баллов','ctry'],['Расходы','Виза, документы, перелёт и опекун','cost']].map((x,i)=>'<button class="cd" style="animation-delay:'+i*70+'ms" onclick="go(\''+x[2]+'\')"><b>'+x[0]+'</b><p>'+x[1]+'</p></button>').join('')+'</div>')}
+
+function cab(){return view('cab','<h2>Мой кабинет</h2><p class="sub">Отмечайте готовое. Процент считается по документам, экзаменам, выбору стран и активностям.</p><div id="cb"></div>')}
+function drawCab(){
+const dn=DOCS.filter(x=>S.d[x]).length,en=EXAMS.filter(x=>S.e[x]).length,cn=Object.keys(S.c).filter(k=>S.c[k]).length,an=Object.keys(S.a).filter(k=>S.a[k]).length;
+const tot=DOCS.length+EXAMS.length+2,done=dn+en+(cn?1:0)+(an>=3?1:0),pct=Math.round(done/tot*100);
+const sel=C.filter(c=>S.c[c.n]);
+$('#cb').innerHTML='<div class="grid"><div class="cd"><div class="big">'+pct+'%</div>Готовность к подаче<div class="pb" style="margin-top:10px"><i style="width:'+pct+'%"></i></div></div>'
++'<div class="cd"><b>Документы</b> <span class="tag">'+dn+'/'+DOCS.length+'</span>'+DOCS.map(x=>'<label class="ck"><input type="checkbox" '+(S.d[x]?'checked':'')+' onchange="tg(\'d\',\''+x+'\',this.checked)">'+x+'</label>').join('')+'</div>'
++'<div class="cd"><b>Экзамены сданы</b> <span class="tag">'+en+'/'+EXAMS.length+'</span>'+EXAMS.map(x=>'<label class="ck"><input type="checkbox" '+(S.e[x]?'checked':'')+' onchange="tg(\'e\',\''+x+'\',this.checked)">'+x+'</label>').join('')+'</div>'
++'<div class="cd"><b>Активности</b> <span class="tag">'+an+'</span><p>Добавляйте из раздела «Мои активности». Для сильного портфолио нужно минимум 3.</p>'+Object.keys(S.a).filter(k=>S.a[k]).map(k=>'<div>✔ '+k+'</div>').join('')+'</div></div>'
++'<h3>Выбранные страны</h3><div class="row">'+C.map(c=>'<button class="chip '+(S.c[c.n]?'on':'')+'" onclick="tg(\'c\',\''+c.n+'\',!S.c[\''+c.n+'\'])">'+c.f+' '+c.n+'</button>').join('')+'</div>'
++'<h3>Трекер заявок</h3>'+(sel.length?'<div class="tb"><table><tr><th>Страна</th><th>Статус</th></tr>'+sel.map(c=>'<tr><td>'+c.f+' '+c.n+'</td><td><select style="margin:0;max-width:220px" onchange="S.p[\''+c.n+'\']=this.value;save()">'+ST.map(s=>'<option '+((S.p[c.n]||ST[0])===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td></tr>').join('')+'</table></div>':'<p>Выберите страны выше, и здесь появится трекер заявок.</p>')}
+function tg(k,x,v){S[k][x]=v;save();drawCab()}
+
+function quizHtml(id,Q){return '<div class="cd" style="margin-bottom:14px"><div id="q-'+id+'">'+Q.map((q,i)=>'<div class="q"><p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((o,j)=>'<label><input type="radio" name="'+id+i+'" value="'+j+'">'+o+'</label>').join('')+'</div>').join('')+'</div><button class="bt" onclick="chk(\''+id+'\')">Узнать уровень</button><div id="r-'+id+'"></div></div>'}
+function chk(id){const Q=id==='en'?EQ:ZQ,L=id==='en'?EL:ZL;let s=0,a=0;Q.forEach((q,i)=>{const r=document.querySelector('input[name="'+id+i+'"]:checked');if(r){a++;if(+r.value===q[2])s++}});
+if(a<Q.length){$('#r-'+id).innerHTML='<p style="color:#d12;margin-top:10px">Ответьте на все вопросы: осталось '+(Q.length-a)+'.</p>';return}
+let lv=L[0][1];L.forEach(l=>{if(s>=l[0])lv=l[1]});
+$('#r-'+id).innerHTML='<div class="res">Результат: '+s+' из '+Q.length+'. Ваш уровень: <b>'+lv+'</b><p style="margin-top:6px">Это быстрая оценка. Для точного результата нужен полный тест у преподавателя.</p></div>'}
+function test(){return view('test','<h2>Тесты уровня</h2><p class="sub">10 вопросов на каждый язык. Отвечайте без подсказок.</p><h3>Английский</h3>'+quizHtml('en',EQ)+'<h3>Китайский</h3>'+quizHtml('zh',ZQ))}
+
+function course(){return view('course','<h2>Курсы подготовки</h2><p class="sub">Информация об экзаменах из официальных открытых источников. Актуальные даты и цены проверяйте на сайтах организаторов.</p>'+CR.map((c,i)=>'<div class="cd" style="margin-bottom:16px;animation-delay:'+i*120+'ms"><h3 style="margin-top:0">'+c.t+'</h3><details><summary>Как устроен экзамен</summary><ul>'+c.info.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>'+c.mod.map(m=>'<details><summary>'+m[0]+'</summary><ul>'+m[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></details>').join('')+'<p style="margin-top:8px">'+c.res.map(r=>'<a href="'+r.split('|')[0]+'" target="_blank" rel="noopener">'+r.split('|')[1]+'</a>').join(' &nbsp;|&nbsp; ')+'</p></div>').join(''))}
+
+function act(){return view('act','<h2>Мои активности</h2><p class="sub">Добавляйте активности в портфолио. Актуальные наборы и даты смотрите на сайтах и в соцсетях организаций.</p>'+AC.map(g=>'<h3>'+g[0]+'</h3><div class="grid">'+g[1].map((a,i)=>'<div class="cd" style="animation-delay:'+i*60+'ms"><b>'+a[0]+'</b><p>'+a[1]+'</p>'+(g[0]!=='Как усилить портфолио'?'<label class="ck"><input type="checkbox" '+(S.a[a[0]]?'checked':'')+' onchange="S.a[\''+a[0].replace(/'/g,'')+'\']=this.checked;save();drawCab()">В моём портфолио</label>':'')+'</div>').join('')+'</div>').join(''))}
+
+function tpl(){return view('tpl','<h2>Шаблоны</h2><p class="sub">Выберите тип и шаблон, заполните поля, получите готовый текст. Затем адаптируйте под себя.</p><div class="row" id="tc"></div><div class="row" id="tt" style="margin-top:12px"></div><div id="tb" style="margin-top:14px"></div>')}
+let tcat='m',ttl=0;
+const TN={m:'Мотивационные письма',c:'Сопроводительные письма',r:'Резюме',s:'Как писать научные статьи'};
+function drawT(){$('#tc').innerHTML=Object.keys(TN).map(k=>'<button class="chip '+(k===tcat?'on':'')+'" onclick="tcat=\''+k+'\';ttl=0;drawT()">'+TN[k]+'</button>').join('');
+const L=tcat==='s'?TP.s.map(x=>x[0]):TP[tcat];
+$('#tt').innerHTML=L.map((x,i)=>'<button class="chip '+(i===ttl?'on':'')+'" onclick="ttl='+i+';drawT()">'+x+'</button>').join('');
+if(tcat==='s'){$('#tb').innerHTML='<div class="bx dt"><h4>'+TP.s[ttl][0]+'</h4><p>'+TP.s[ttl][1]+'</p></div><p class="note">Для статьи используйте структуру IMRaD: Introduction, Methods, Results, Discussion.</p>';return}
+$('#tb').innerHTML='<div class="dt"><div class="sec"><div><input id="fn" placeholder="Ваше имя"><input id="fp" placeholder="Программа / позиция"><input id="fu" placeholder="Университет / организация"><textarea id="fa" rows="3" placeholder="Главное достижение (цифры, результат)"></textarea><button class="bt g" onclick="gen()">Собрать текст</button></div><div><pre id="out">Заполните поля и нажмите «Собрать текст».</pre><button class="bt" onclick="navigator.clipboard&&navigator.clipboard.writeText($(\'#out\').textContent)">Скопировать</button></div></div></div>'}
+function gen(){const n=$('#fn').value||'[Имя]',p=$('#fp').value||'[Программа]',u=$('#fu').value||'[Университет]',a=$('#fa').value||'[Ваше главное достижение]',t=(tcat==='s'?'':TP[tcat][ttl]);let x;
+if(tcat==='m')x='Тема: '+t+'\n\nУважаемая приёмная комиссия '+u+'!\n\nМеня зовут '+n+'. Я подаю заявку на программу «'+p+'».\n\n1. Почему эта область. [Расскажите о первом столкновении с темой и о том, что вас зацепило.]\n\n2. Что я уже сделал(а). '+a+'\n\n3. Почему '+u+'. [Назовите 2 конкретные вещи: лаборатория, курс, профессор, программа.]\n\n4. Что я дам университету. [Навыки, инициативы, цели после выпуска.]\n\nБлагодарю за внимание к моей заявке.\n'+n;
+else if(tcat==='c')x='Тема: '+t+'\n\nЗдравствуйте!\n\nМеня зовут '+n+'. Я пишу по поводу позиции «'+p+'» в '+u+'.\n\nМой опыт: '+a+'\n\n[Одно предложение: чем ваш опыт полезен именно им.]\n\nГотов(а) обсудить детали в удобное для вас время. Резюме прикреплено.\n\nС уважением,\n'+n;
+else x='Резюме — '+t+'\n\n'+n+'\nГород · Email · Телефон · LinkedIn\n\nЦель: '+p+' в '+u+'\n\nОбразование\n[Школа/вуз, годы, GPA, ключевые предметы]\n\nДостижения и опыт\n• '+a+'\n• [Активность: роль, результат с цифрами]\n\nНавыки\n[Языки с уровнями, программы, инструменты]\n\nСертификаты и награды\n[IELTS/SAT/олимпиады]';
+$('#out').textContent=x}
+
+function ctry(){return view('ctry','<h2>10 стран</h2><p class="sub">Выберите страну, чтобы увидеть гранты, вузы, стоимость и пороговые баллы. Суммы ориентировочные.</p><div id="cl" class="grid">'+C.map((c,i)=>'<button class="cd cc" style="animation-delay:'+i*60+'ms" onclick="open2('+i+')"><div class="tp">'+c.f+'<small>'+c.n+'</small></div><div class="bd">'+c.t+'</div></button>').join('')+'</div><div id="cdt"></div>')}
+function open2(i){const c=C[i],B=(h,t)=>'<div class="bx"><h4>'+h+'</h4><p>'+t+'</p></div>';
+$('#cl').style.display='none';$('#cdt').innerHTML='<div class="dt"><button class="bt y" onclick="$(\'#cdt\').innerHTML=\'\';$(\'#cl\').style.display=\'grid\'">← Все страны</button><div class="hero" style="margin-top:14px"><h1>'+c.f+' '+c.n+'</h1><p>'+c.t+'</p><button class="bt g" onclick="tg(\'c\',\''+c.n+'\',true);this.textContent=\'Добавлено в кабинет\'">Выбрать страну</button></div><div class="sec">'
++B('Гранты и стипендии',c.g)+B('Государственные университеты',c.pu)+B('Частные университеты',c.pr)+B('Стоимость обучения',c.tu)+B('Общежитие',c.do)+B('Питание и транспорт',c.li)+B('Требования к поступлению',c.rq)+B('Вступительные экзамены',c.ex)+B('Пороговые баллы',c.th)+B('Бакалавриат',c.ba)+B('Магистратура',c.ma)+B('Foundation',c.fd)+'</div><p class="note">Цены и пороги — ориентиры, меняются каждый год. Перед подачей проверьте сайт вуза.</p></div>'}
+
+function cost(){return view('cost','<h2>Расходы</h2><p class="sub">Разовые расходы на старте, без учёта обучения и проживания. Суммы ориентировочные.</p><div class="tb"><table><tr><th>Страна</th><th>Виза</th><th>Документы</th><th>Перелёт</th><th>Опекун, страховка, ВНЖ</th></tr>'+C.map(c=>'<tr><td><b>'+c.f+' '+c.n+'</b></td><td>'+c.v+'</td><td>'+c.dc+'</td><td>'+c.fl+'</td><td>'+c.gd+'</td></tr>').join('')+'</table></div><p class="note">Экзамены (IELTS, SAT, CSCA), заявочные сборы вузов и услуги перевода оплачиваются отдельно. Актуальные тарифы — на официальных сайтах консульств.</p>')}
+
+const V=[['home','Главная',home],['cab','Мой кабинет',cab],['test','Тесты',test],['course','Курсы',course],['act','Мои активности',act],['tpl','Шаблоны',tpl],['ctry','Страны',ctry],['cost','Расходы',cost]];
+function go(id){document.querySelectorAll('.v').forEach(e=>e.classList.toggle('on',e.id==='v-'+id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.i===id));scrollTo({top:0,behavior:'smooth'});if(id==='cab')drawCab()}
+function start(){$('#lg').style.display='none';$('#app').style.display='block';
+$('#nv').innerHTML=V.map(v=>'<button data-i="'+v[0]+'" onclick="go(\''+v[0]+'\')">'+v[1]+'</button>').join('');
+$('#mn').innerHTML=V.map(v=>v[2]()).join('');drawT();go('home')}
+try{if(sessionStorage.getItem('qiok')==='1')start()}catch(e){}
+</script></body></html>
